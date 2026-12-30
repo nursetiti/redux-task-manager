@@ -1,5 +1,5 @@
 import { useDispatch } from "react-redux"
-import { deleteTask, toggleTask} from "../redux/taskSlice"
+import { deleteTask, toggleTask, editTask} from "../redux/taskSlice"
 import { useState } from "react"
 
 function Task({task}){
@@ -18,15 +18,29 @@ function Task({task}){
     function editHandler(){
         setIsEditing(true)
     }
+    function saveHandler(){
+        setIsEditing(false)
+        dispatch(editTask({id:task.id, description:editInput}))
+    }
+    function cancelHandler(){
+    setIsEditing(false)
+    setEditInput(task.description)
+}
     return(
         <div>
-            {isEditing ? <input type="text" value={editInput} onChange={(e) => setEditInput(e.target.value)}/> :
+            {isEditing ?<div> <input type="text" value={editInput} onChange={(e) => setEditInput(e.target.value)}/>
+             <button onClick={saveHandler}>Save</button>
+             <button onClick={cancelHandler} >Cancel</button>
+             </div>
+             
+             :
             <div>
             <p>{task.description}</p>
             <button onClick={editHandler}>Edit</button>
             </div>}
             <input type="checkbox" id="complete" onChange={toggleHandler} checked={task.isDone} />
             <button onClick={deleteTaskHandler}>Delete Task</button>
+           
             
 
 
